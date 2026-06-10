@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Muchiri Waweru - Data &amp; Analytics Engineer</title>
+<meta name="description" content="Muchiri Waweru - Data / Analytics Engineer building governed data platforms, open lakehouses, and AI-assisted analytics. Ask the AI assistant about his work." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#FBFAF9; --ink:#14181F; --muted:#5C6573; --faint:#8A93A1;
+    --line:#E8E3DB; --card:#FFFFFF;
+    --blue:#2F5BFF; --teal:#10B5A2; --ink-panel:#11151C;
+    --grad:linear-gradient(118deg,var(--blue),var(--teal));
+    --shadow:0 1px 2px rgba(20,24,31,.04),0 8px 30px rgba(20,24,31,.06);
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"Inter",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+  .eyebrow{font-family:var(--mono);font-size:12px;color:var(--blue);
+    text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:40;background:rgba(251,250,249,.82);
+    backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+  .brand .dot{width:10px;height:10px;border-radius:3px;background:var(--grad)}
+  .navlinks{display:flex;gap:26px;align-items:center}
+  .navlinks a{font-size:14px;color:var(--muted);font-weight:500}
+  .navlinks a:hover{color:var(--ink)}
+  .btn{font-family:var(--body);font-weight:600;font-size:14px;border:0;cursor:pointer;
+    border-radius:10px;padding:10px 16px;background:var(--ink);color:#fff;transition:transform .15s ease,opacity .2s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.grad{background:var(--grad)}
+  @media(max-width:760px){.navlinks a:not(.btn){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 40px;display:grid;grid-template-columns:1.25fr .9fr;gap:54px;align-items:center}
+  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,6vw,68px);
+    line-height:1.02;letter-spacing:-.025em;margin:6px 0 0}
+  .hero h1 .u{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{font-family:var(--display);font-weight:500;font-size:clamp(17px,2.4vw,21px);color:var(--ink);margin:18px 0 0}
+  .lede{color:var(--muted);font-size:17px;margin:18px 0 26px;max-width:46ch}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .ghost:hover{border-color:var(--ink)}
+  .chips{display:flex;gap:18px;margin-top:30px;flex-wrap:wrap}
+  .chips span{font-family:var(--mono);font-size:12px;color:var(--faint)}
+  .chips b{color:var(--ink);font-weight:500}
+
+  /* profile record card - the signature element */
+  .record{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);overflow:hidden}
+  .record .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
+  .record .bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+  .record .bar .t{margin-left:8px;font-family:var(--mono);font-size:11px;color:var(--faint)}
+  .photo{position:relative;aspect-ratio:1/1;background:#EEF1F4;display:flex;align-items:center;justify-content:center}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .monogram{font-family:var(--display);font-weight:700;font-size:64px;color:#fff;
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--grad)}
+  .fields{padding:16px 16px 18px}
+  .fields .f{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-family:var(--mono);font-size:12.5px}
+  .fields .f:last-child{border-bottom:0}
+  .fields .k{color:var(--faint)}
+  .fields .v{color:var(--ink);text-align:right}
+  @media(max-width:860px){.hero{grid-template-columns:1fr;gap:34px;padding-top:48px}
+    .record{max-width:360px}}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .sec-head{margin-bottom:34px;max-width:60ch}
+  .sec-head h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.6vw,36px);
+    letter-spacing:-.02em;margin:0}
+  .sec-head p{color:var(--muted);margin:12px 0 0}
+
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:44px}
+  .about-grid p{font-size:17px;color:var(--ink)}
+  .about-grid p + p{margin-top:14px}
+  .stack{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px;box-shadow:var(--shadow)}
+  .stack .row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .stack .row:last-child{border-bottom:0}
+  .stack .row span:first-child{color:var(--faint)}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:24px}}
+
+  /* skills */
+  .skillgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .skillcard{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s}
+  .skillcard:hover{transform:translateY(-3px);border-color:#d7d0c6}
+  .skillcard h3{font-family:var(--display);font-weight:600;font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+  .skillcard h3 .n{font-family:var(--mono);font-size:11px;color:var(--blue)}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-family:var(--mono);font-size:11.5px;color:var(--ink);background:#F2F0EC;border:1px solid var(--line);border-radius:7px;padding:4px 8px}
+  @media(max-width:760px){.skillgrid{grid-template-columns:1fr}}
+
+  /* timeline */
+  .tl{position:relative;padding-left:26px}
+  .tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .job{position:relative;padding-bottom:30px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-26px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--blue)}
+  .job .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+  .job .co{font-family:var(--display);font-weight:600;font-size:18px}
+  .job .when{font-family:var(--mono);font-size:12px;color:var(--faint);white-space:nowrap}
+  .job .rl{color:var(--blue);font-weight:500;font-size:14px;margin:2px 0 10px}
+  .job ul{margin:0;padding-left:18px;color:var(--muted)}
+  .job li{margin:5px 0}
+
+  /* projects */
+  .projgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .proj{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px;box-shadow:var(--shadow);transition:transform .18s ease}
+  .proj:hover{transform:translateY(-3px)}
+  .proj .n{font-family:var(--mono);font-size:11px;color:var(--teal)}
+  .proj h3{font-family:var(--display);font-weight:600;font-size:18px;margin:8px 0 8px}
+  .proj p{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+  .proj .st{display:flex;gap:6px;flex-wrap:wrap}
+  @media(max-width:760px){.projgrid{grid-template-columns:1fr}}
+
+  /* contact */
+  .contact{background:var(--ink-panel);color:#fff;border-radius:20px;padding:46px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+  .contact h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3vw,32px);margin:0 0 10px;letter-spacing:-.02em}
+  .contact p{color:#A9B2C0;margin:0;max-width:42ch}
+  .contact .links{display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:13.5px}
+  .contact .links a{color:#fff;display:flex;gap:10px;align-items:center;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:9px}
+  .contact .links a:hover{color:#7CE0D3}
+  .contact .links .lab{color:#76808F;width:74px}
+  @media(max-width:760px){.contact{grid-template-columns:1fr;padding:30px}}
+  footer .fine{text-align:center;color:var(--faint);font-family:var(--mono);font-size:11.5px;padding:34px 0 60px}
+
+  /* ---------- chat ---------- */
+  .launcher{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;
+    background:var(--grad);color:#fff;border:0;cursor:pointer;border-radius:50px;
+    padding:13px 18px 13px 15px;font-family:var(--body);font-weight:600;font-size:14px;
+    box-shadow:0 8px 28px rgba(47,91,255,.32);transition:transform .18s}
+  .launcher:hover{transform:translateY(-2px)}
+  .launcher .pulse{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%{box-shadow:0 0 0 9px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+  .panel{position:fixed;right:22px;bottom:22px;z-index:61;width:min(390px,calc(100vw - 32px));height:min(560px,calc(100vh - 40px));
+    background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(20,24,31,.22);
+    display:none;flex-direction:column;overflow:hidden}
+  .panel.open{display:flex}
+  .phead{background:var(--ink-panel);color:#fff;padding:15px 16px;display:flex;align-items:center;gap:11px}
+  .phead .av{width:34px;height:34px;border-radius:9px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:14px}
+  .phead .ttl{font-family:var(--display);font-weight:600;font-size:14px;line-height:1.2}
+  .phead .sub{font-family:var(--mono);font-size:10.5px;color:#8E98A6}
+  .phead .x{margin-left:auto;background:transparent;border:0;color:#9AA3B1;font-size:20px;cursor:pointer;line-height:1}
+  .phead .x:hover{color:#fff}
+  .msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--paper)}
+  .m{max-width:84%;padding:11px 13px;border-radius:13px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+  .m.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+  .m.user{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .m.note{background:#FFF6E8;border:1px solid #F2E2C2;color:#7A5A12;font-size:12.5px;align-self:stretch;max-width:100%;font-family:var(--mono)}
+  .sugg{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 12px;background:var(--paper)}
+  .sugg button{font-family:var(--body);font-size:12.5px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:7px 11px;cursor:pointer;transition:border-color .15s}
+  .sugg button:hover{border-color:var(--blue);color:var(--blue)}
+  .composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+  .composer input{flex:1;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-family:var(--body);font-size:14px;outline:none}
+  .composer input:focus{border-color:var(--blue)}
+  .composer button{background:var(--ink);color:#fff;border:0;border-radius:10px;width:42px;cursor:pointer;font-size:16px}
+  .composer button:disabled{opacity:.4;cursor:default}
+  .typing{display:flex;gap:4px;align-items:center;padding:11px 13px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:var(--faint);animation:blink 1.3s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand"><span class="dot"></span> Muchiri Waweru</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button class="btn grad" onclick="openChat()">Ask my AI ↗</button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:0">
+    <div class="reveal in">
+      <p class="eyebrow">// data &amp; analytics engineer · nairobi, kenya</p>
+      <h1>I build data platforms<br>people <span class="u">actually trust.</span></h1>
+      <p class="role">dbt · lakehouses · CDC · AI-assisted analytics</p>
+      <p class="lede">4+ years turning messy operational data into governed warehouses, open lakehouses, and self-service analytics across FinTech, ISP, CleanTech, and E-commerce.</p>
+      <div class="cta-row">
+        <button class="btn grad" onclick="openChat()">Ask my AI assistant</button>
+        <a class="btn ghost" href="#work">See experience</a>
+      </div>
+      <div class="chips">
+        <span><b>4+</b> years</span>
+        <span><b>3</b> business lines owned</span>
+        <span><b>Trino · Iceberg · dbt</b></span>
+      </div>
+    </div>
+
+    <div class="record reveal in">
+      <div class="bar"><i></i><i></i><i></i><span class="t">profile.record</span></div>
+      <!-- PHOTO: replace profile.jpg in this folder with your photo (square works best). -->
+      <div class="photo">
+        <img src="profile.jpg" alt="Muchiri Waweru"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="monogram" style="display:none">MW</div>
+      </div>
+      <div class="fields">
+        <div class="f"><span class="k">role</span><span class="v">Data / Analytics Engineer</span></div>
+        <div class="f"><span class="k">location</span><span class="v">Nairobi, Kenya</span></div>
+        <div class="f"><span class="k">focus</span><span class="v">lakehouse · dbt · GenAI BI</span></div>
+        <div class="f"><span class="k">status</span><span class="v">open to opportunities</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head reveal">
+      <p class="eyebrow">// about</p>
+      <h2>Engineering the layer between raw events and good decisions.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I design and operate analytics platforms end to end - ingestion, transformation, modeling, and the serving layer that puts trustworthy numbers in front of people who make decisions.</p>
+        <p>Lately that's meant standing up an open lakehouse on Trino, Iceberg, and Nessie; moving data in near real time with change-data-capture; modeling it cleanly in dbt; and shipping AI-assisted, natural-language self-service BI so non-technical teams can answer their own questions.</p>
+        <p>I care about correctness, lineage, and freshness - the unglamorous things that decide whether a dashboard gets trusted or quietly abandoned.</p>
+      </div>
+      <div class="stack reveal">
+        <div class="row"><span>experience</span><span>4+ years</span></div>
+        <div class="row"><span>domains</span><span>FinTech · ISP · CleanTech · E-comm</span></div>
+        <div class="row"><span>warehouse</span><span>dbt · SCD Type 4</span></div>
+        <div class="row"><span>lakehouse</span><span>Trino · Iceberg · Nessie</span></div>
+        <div class="row"><span>ingestion</span><span>OLake · Debezium · Kafka</span></div>
+        <div class="row"><span>genai</span><span>NL-to-SQL · WrenAI</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head reveal">
+      <p class="eyebrow">// skills</p>
+      <h2>The toolkit, grouped by what it does.</h2>
+    </div>
+    <div class="skillgrid">
+      <div class="skillcard reveal"><h3><span class="n">01</span> Transformation &amp; Modeling</h3>
+        <div class="tags"><span class="tag">dbt</span><span class="tag">SCD Type 1/2/4</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">dimensional modeling</span><span class="tag">data quality tests</span></div></div>
+      <div class="skillcard reveal"><h3><span class="n">02</span> AI &amp; GenAI Engineering</h3>
+        <div class="tags"><span class="tag">NL-to-SQL (WrenAI)</span><span class="tag">prompt engineering</span><span class="tag">KPI extraction</span><span class="tag">Claude</span><span class="tag">DeepSeek</span></div></div>
+      <div class="skillcard reveal"><h3><span class="n">03</span> Lakehouse &amp; Warehousing</h3>
+        <div class="tags"><span class="tag">Apache Iceberg</span><span class="tag">Nessie</span><span class="tag">Trino</span><span class="tag">MinIO</span><span class="tag">ClickHouse</span><span class="tag">Apache Doris</span><span class="tag">BigQuery</span></div></div>
+      <div class="skillcard reveal"><h3><span class="n">04</span> Streaming, CDC &amp; Orchestration</h3>
+        <div class="tags"><span class="tag">Kafka</span><span class="tag">Debezium</span><span class="tag">OLake</span><span class="tag">Airflow (Astro + Cosmos)</span><span class="tag">Grafana</span></div></div>
+      <div class="skillcard reveal"><h3><span class="n">05</span> Databases &amp; APIs</h3>
+        <div class="tags"><span class="tag">PostgreSQL / PostGIS</span><span class="tag">MySQL</span><span class="tag">SQL Server</span><span class="tag">MongoDB</span><span class="tag">FastAPI</span><span class="tag">Docker</span></div></div>
+      <div class="skillcard reveal"><h3><span class="n">06</span> Analytics, BI &amp; Governance</h3>
+        <div class="tags"><span class="tag">Apache Superset</span><span class="tag">OpenMetadata</span><span class="tag">metric standardization</span><span class="tag">Power BI</span><span class="tag">Lark Suite</span></div></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="work">
+    <div class="sec-head reveal">
+      <p class="eyebrow">// experience</p>
+      <h2>Where I've shipped.</h2>
+    </div>
+    <div class="tl">
+      <div class="job reveal">
+        <div class="top"><span class="co">Ahadi Corporation (Konnect)</span><span class="when">Jun 2024 - Present</span></div>
+        <div class="rl">Data Engineer · E-commerce | CleanTech | ISP</div>
+        <ul>
+          <li>Own the central analytics platform across three business lines (FoodPlus, Internet/ISP, Water).</li>
+          <li>Built an open lakehouse on Trino, Iceberg, and Nessie over MinIO; near-real-time CDC ingestion via OLake.</li>
+          <li>Shipped GenAI self-service BI (WrenAI NL-to-SQL) so non-technical teams query the warehouse in plain language.</li>
+          <li>Modeled the warehouse in dbt (SCD Type 4); built reconciliation, retention, propensity, and commission analytics.</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div class="top"><span class="co">Iconia Enterprises Ltd</span><span class="when">Apr 2022 - Mar 2024</span></div>
+        <div class="rl">Data Analyst / Data Engineer · BI &amp; Advanced Analytics</div>
+        <ul>
+          <li>Led a 2 TB warehouse migration from SQL Server to PostgreSQL; modernized ETL into a dbt ELT architecture.</li>
+          <li>Built sales-forecasting models at ~93% accuracy and self-serve OLAP analytics for business stakeholders.</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div class="top"><span class="co">Intelli Solutions Ltd</span><span class="when">Oct 2018 - Dec 2021</span></div>
+        <div class="rl">IT Associate · Infrastructure &amp; Systems</div>
+        <ul>
+          <li>Maintained LAN infrastructure and secure cross-border data transfer for business-critical systems.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head reveal">
+      <p class="eyebrow">// selected projects</p>
+      <h2>Things I built end to end.</h2>
+    </div>
+    <div class="projgrid">
+      <div class="proj reveal"><span class="n">project_01</span>
+        <h3>GenAI Self-Service BI</h3>
+        <p>Natural-language-to-SQL analytics with WrenAI - prompt engineering for KPI extraction and metric governance so managers ask questions in plain English.</p>
+        <div class="st"><span class="tag">WrenAI</span><span class="tag">LLM</span><span class="tag">Superset</span></div></div>
+      <div class="proj reveal"><span class="n">project_02</span>
+        <h3>Open Data Lakehouse</h3>
+        <p>Trino + Iceberg + Nessie over MinIO - storage decoupled from compute, with concurrent multi-engine access and no lake-to-warehouse duplication.</p>
+        <div class="st"><span class="tag">Trino</span><span class="tag">Iceberg</span><span class="tag">Nessie</span><span class="tag">MinIO</span></div></div>
+      <div class="proj reveal"><span class="n">project_03</span>
+        <h3>Canonical Region Mapper</h3>
+        <p>Dockerized FastAPI + PostgreSQL service standardizing region geography across sources, with audit logging and Lark webhook alerts.</p>
+        <div class="st"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div></div>
+      <div class="proj reveal"><span class="n">project_04</span>
+        <h3>Numbering Plan ETL</h3>
+        <p>Automated extractor that parses Kenya's national Telecom Numbering Plan from regulator PDFs to map phone numbers to operators inside ETL.</p>
+        <div class="st"><span class="tag">Python</span><span class="tag">ETL</span><span class="tag">monitoring</span></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="border-top:0;padding-top:30px">
+    <div class="contact reveal">
+      <div>
+        <h2>Let's talk data.</h2>
+        <p>Open to data &amp; analytics engineering roles and interesting platform problems. The fastest way to reach me is email - or ask the AI assistant first.</p>
+      </div>
+      <div class="links">
+        <a href="mailto:cwaweru33@gmail.com"><span class="lab">email</span> cwaweru33@gmail.com</a>
+        <a href="tel:+254717304406"><span class="lab">phone</span> +254 717 304 406</a>
+        <a href="#" data-edit="linkedin"><span class="lab">linkedin</span> https://www.linkedin.com/in/muchiri-waweru-760755125/</a>
+        <a href="#" data-edit="github"><span class="lab">github</span> https://github.com/waweruc</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><p class="fine">© <span id="yr"></span> Muchiri Waweru · Building reliable data infrastructure and analytics platforms</p></div></footer>
+
+<!-- CHAT -->
+<button class="launcher" id="launcher" onclick="openChat()" aria-label="Open AI assistant">
+  <span class="pulse"></span> Ask my AI
+</button>
+
+<div class="panel" id="panel" role="dialog" aria-label="AI assistant">
+  <div class="phead">
+    <div class="av">MW</div>
+    <div><div class="ttl">Muchiri's AI assistant</div><div class="sub">ask about his work &amp; experience</div></div>
+    <button class="x" onclick="closeChat()" aria-label="Close">×</button>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <div class="sugg" id="sugg">
+    <button onclick="quick(this)">What's his experience with data lakehouses?</button>
+    <button onclick="quick(this)">Tell me about the AI/GenAI work.</button>
+    <button onclick="quick(this)">Is he open to new roles?</button>
+  </div>
+  <div class="composer">
+    <input id="inp" type="text" placeholder="Ask anything about Muchiri…" autocomplete="off"
+           onkeydown="if(event.key==='Enter')send()" />
+    <button id="sendbtn" onclick="send()" aria-label="Send">→</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* scroll reveal */
+  const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.14});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+
+  /* chat */
+  const panel=document.getElementById('panel'), launcher=document.getElementById('launcher'),
+        msgs=document.getElementById('msgs'), inp=document.getElementById('inp'),
+        sendbtn=document.getElementById('sendbtn'), sugg=document.getElementById('sugg');
+  let history=[], greeted=false, busy=false;
+
+  function openChat(){
+    panel.classList.add('open'); launcher.style.display='none';
+    if(!greeted){greeted=true; addBot("Hi! I'm Muchiri's AI assistant. Ask me anything about his experience, stack, or projects - or whether he's open to a role.");}
+    setTimeout(()=>inp.focus(),50);
+  }
+  function closeChat(){panel.classList.remove('open'); launcher.style.display='flex';}
+
+  function addMsg(text,cls){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+  function addBot(t){return addMsg(t,'bot');}
+  function addNote(t){return addMsg(t,'note');}
+  function showTyping(){const d=document.createElement('div');d.className='m bot';d.innerHTML='<div class="typing"><i></i><i></i><i></i></div>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+
+  function quick(btn){inp.value=btn.textContent;send();}
+
+  async function send(){
+    const text=inp.value.trim(); if(!text||busy) return;
+    sugg.style.display='none';
+    addMsg(text,'user'); history.push({role:'user',content:text});
+    inp.value=''; busy=true; sendbtn.disabled=true;
+    const typing=showTyping();
+    try{
+      const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({messages:history})});
+      typing.remove();
+      if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error||'Request failed');}
+      const data=await res.json();
+      const reply=data.reply||"Sorry, I couldn't answer that one.";
+      addBot(reply); history.push({role:'assistant',content:reply});
+    }catch(err){
+      typing.remove();
+      addNote("⚙ The live assistant runs on the deployed site, where it uses Muchiri's DeepSeek key through a secure serverless function. (Open the README to deploy it.)");
+      addBot("In the meantime: Muchiri is a Data / Analytics Engineer in Nairobi with 4+ years across FinTech, ISP, CleanTech, and E-commerce - currently building an open lakehouse and AI-assisted BI at Konnect. Reach him at cwaweru33@gmail.com.");
+    }finally{busy=false; sendbtn.disabled=false; inp.focus();}
+  }
+</script>
+</body>
+</html>
